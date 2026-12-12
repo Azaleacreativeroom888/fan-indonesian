@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log Terjemahan – Azalea Komik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hutan:#0b3a26; --lumut:#14502f; --daun:#1f6b3f;
+  --kunyit:#e8a924; --gading:#f3efe0; --merah:#c62d2d; --teks:#eef2e6;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Figtree","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--hutan);color:var(--teks);line-height:1.75}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kunyit);outline-offset:3px}
+.batik{
+  background-color:var(--hutan);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231f6b3f' stroke-width='1.2'%3E%3Cellipse cx='12' cy='24' rx='10' ry='5'/%3E%3Cellipse cx='36' cy='24' rx='10' ry='5'/%3E%3Cellipse cx='24' cy='12' rx='5' ry='10'/%3E%3Cellipse cx='24' cy='36' rx='5' ry='10'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+header{position:sticky;top:0;z-index:5;background:var(--hutan);border-bottom:3px solid var(--kunyit);display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between;padding:.8rem clamp(1rem,4vw,3rem)}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.4rem;text-decoration:none;color:var(--gading)}
+.logo span{color:var(--kunyit)}
+nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+nav a{text-decoration:none;font-weight:600;padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--kunyit)}
+
+.judul{padding:3rem clamp(1rem,4vw,3rem);text-align:center;border-bottom:3px solid var(--kunyit)}
+.judul h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.2rem);color:var(--gading);line-height:1.1}
+.judul p{margin-top:.8rem;color:var(--kunyit);font-weight:600}
+
+.layout{max-width:1060px;margin:3rem auto 5rem;padding:0 clamp(1rem,4vw,2rem);display:flex;gap:2.4rem;align-items:flex-start}
+.utama{flex:3;min-width:0}
+.samping{flex:1;min-width:210px;position:sticky;top:90px}
+
+.kembali{display:inline-block;margin-bottom:1.8rem;font-weight:600;color:var(--kunyit);text-decoration:none;border-bottom:2px solid transparent}
+.kembali:hover{border-color:var(--kunyit)}
+
+/* kartu catatan */
+.catatan{border:3px solid var(--gading);background:var(--lumut);margin-bottom:2rem;box-shadow:6px 6px 0 var(--gading)}
+.asal{background:var(--hutan);padding:1rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;border-bottom:3px solid var(--gading)}
+.nomor{flex-shrink:0;width:2rem;height:2rem;border-radius:50%;background:var(--kunyit);color:var(--hutan);font-weight:800;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif}
+.asal p{font-size:1.15rem;line-height:1.55;color:var(--gading)}
+.asal small{display:block;font-size:.8rem;color:var(--kunyit);margin-top:.2rem}
+.indo{background:var(--kunyit);color:var(--hutan);padding:.9rem 1.4rem;font-size:1.1rem;font-weight:600;line-height:1.5}
+.indo small{display:block;font-size:.78rem;font-weight:600;opacity:.75}
+.buka{width:100%;text-align:left;background:none;border:none;border-top:3px solid var(--gading);color:var(--gading);font:inherit;font-weight:600;padding:.75rem 1.4rem;cursor:pointer;display:flex;justify-content:space-between}
+.buka:hover{background:var(--daun)}
+.rinci{display:none;padding:1.2rem 1.4rem;background:var(--hutan)}
+.rinci.terbuka{display:block}
+.rinci h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1rem;color:var(--kunyit);margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:2px solid var(--daun)}
+.baris{display:grid;grid-template-columns:170px 1fr;gap:.3rem 1.2rem;padding:.8rem 0;border-top:1px dashed var(--daun)}
+.baris:first-of-type{border-top:none}
+.kata{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--kunyit)}
+.arti{font-size:.93rem}
+.arti em{color:var(--gading)}
+.ref{opacity:.75;font-size:.85rem}
+.tata{display:inline-block;margin-left:.3rem;padding:0 .6rem;border:2px solid var(--kunyit);border-radius:99px;font-size:.75rem;font-weight:600;vertical-align:middle}
+
+/* sidebar */
+.sidebar-block{border:3px solid var(--gading);background:var(--lumut);padding:1.2rem;box-shadow:5px 5px 0 var(--gading)}
+.sidebar-block h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;color:var(--kunyit);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:2px solid var(--daun)}
+.sidebar-link{display:block;text-decoration:none;font-weight:600;padding:.6rem .4rem;border-bottom:1px dashed var(--daun)}
+.sidebar-link:last-child{border-bottom:none}
+.sidebar-link:hover{background:var(--daun);color:var(--kunyit)}
+
+footer{padding:2rem clamp(1rem,4vw,3rem);text-align:center;font-size:.9rem;border-top:3px solid var(--kunyit)}
+
+@media (max-width:760px){
+  .layout{flex-direction:column}
+  .samping{position:static;width:100%}
+  .baris{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">Azalea <span>Komik</span></a>
+  <nav aria-label="Menu utama">
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="translation.html" aria-current="page">Log Terjemahan</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="gallery.html">Galeri</a></li>
+      <li><a href="about.html">Tentang</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="judul batik">
+  <h1>Log Terjemahan</h1>
+  <p>Dialog asli (Jepang) → terjemahan bahasa Indonesia + analisis kata dan tata bahasa</p>
+</div>
+
+<div class="layout">
+
+  <div class="utama">
+    <a class="kembali" href="index.html">← Beranda</a>
+
+    <!-- CATATAN 0: novel -->
+    <div class="catatan">
+      <div class="asal">
+        <div class="nomor">★</div>
+        <p>「私の人生は、その瞬間から始まったような気がする。」<small>Terjemahan novel / 小説翻訳</small></p>
+      </div>
+      <div class="indo">Rasanya hidupku bermula sejak saat itu.</div>
+      <button class="buka" onclick="ganti(this)" aria-expanded="true"><span>Analisis kata dan tata bahasa</span><span class="panah">▲</span></button>
+      <div class="rinci terbuka">
+        <h2>Analisis kata</h2>
+        <div class="baris">
+          <div class="kata">Rasanya</div>
+          <div class="arti">「〜な気がする」「〜のように感じる」<br>
+            <em>rasa</em>（感じ）＋ <em>-nya</em>。文頭に置くと「〜という感じがする」という柔らかい推量になる。<br>
+            <span class="ref">似た表現：<em>Sepertinya ...</em>（〜のようだ）</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">hidupku</div>
+          <div class="arti">「私の人生」<br>
+            <em>hidup</em>（生きる・人生）＋ <em>-ku</em>（私の）。<span class="tata">kata ganti milik</span><br>
+            <span class="ref">インドネシア語の所有は「名詞＋人称接尾辞」で表す。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">bermula</div>
+          <div class="arti">「始まる」<br>
+            <em>ber-</em> ＋ <em>mula</em>（始め）。自動詞なので「人生が始まった」にぴったり。<span class="tata">awalan ber-</span><br>
+            <span class="ref">※ <em>dimulai</em>（始められる）は受け身。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">sejak saat itu</div>
+          <div class="arti">「その瞬間から」<br>
+            <em>sejak</em> = 〜から（起点） ／ <em>saat</em> = 瞬間・時 ／ <em>itu</em> = その<br>
+            <span class="ref">時制の変化はなく、過去かどうかは文脈で決まる。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATATAN 1 -->
+    <div class="catatan">
+      <div class="asal">
+        <div class="nomor">1</div>
+        <p>「よし！河童を捕まえて一攫千金目指すぞ！」<small>Teks asli / 日本語のセリフ</small></p>
+      </div>
+      <div class="indo">Baik! Aku akan menangkap kappa dan jadi kaya mendadak!</div>
+      <button class="buka" onclick="ganti(this)" aria-expanded="true"><span>Analisis kata dan tata bahasa</span><span class="panah">▲</span></button>
+      <div class="rinci terbuka">
+        <h2>Analisis kata</h2>
+        <div class="baris">
+          <div class="kata">Baik!</div>
+          <div class="arti">「よし！」に近い掛け声。<br><span class="ref">英語の "Alright!" や "Okay!" に相当。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">Aku akan menangkap</div>
+          <div class="arti">「捕まえるぞ」<br>
+            <em>aku</em> = 私 ／ <em>akan</em> = 〜するつもり・〜だろう（未来）<span class="tata">penanda masa depan</span><br>
+            <em>menangkap</em> = <em>meN-</em> ＋ <em>tangkap</em>（捕まえる）。<br>
+            <span class="ref">動詞そのものは活用しない。未来は <em>akan</em> を前に置くだけ。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">kappa</div>
+          <div class="arti">「河童を」<br>
+            日本文化の言葉なので <em>kappa</em> のまま使うのが自然。<br>
+            <span class="ref">必要なら <em>makhluk legendaris Jepang</em>（日本の伝説の生き物）と注記可能。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">dan jadi kaya</div>
+          <div class="arti">「そして金持ちになる」<br>
+            <em>dan</em> = と・そして ／ <em>jadi</em> = 〜になる ／ <em>kaya</em> = 裕福な<br>
+            <span class="ref">2つ目の動作は <em>akan</em> を省略しても通じる。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">mendadak</div>
+          <div class="arti">「突然・一気に」<br>
+            <em>me-</em> ＋ <em>dadak</em>（急な）。<em>kaya mendadak</em> で「一攫千金」のニュアンスになる。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATATAN 2 -->
+    <div class="catatan">
+      <div class="asal">
+        <div class="nomor">2</div>
+        <p>「借金作ってなにしてるの？」<small>Teks asli / 日本語のセリフ</small></p>
+      </div>
+      <div class="indo">Kamu berutang, sebenarnya kamu sedang apa?</div>
+      <button class="buka" onclick="ganti(this)" aria-expanded="true"><span>Analisis kata dan tata bahasa</span><span class="panah">▲</span></button>
+      <div class="rinci terbuka">
+        <h2>Analisis kata</h2>
+        <div class="baris">
+          <div class="kata">Kamu</div>
+          <div class="arti">「あなた」<br>
+            一般的で丁寧すぎない二人称。<br>
+            <span class="ref">ぞんざいなら <em>kau</em>、会話の砕けた言い方なら <em>lu</em> もある。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">berutang</div>
+          <div class="arti">「借金を作る・借金がある」<br>
+            <em>ber-</em> ＋ <em>utang</em>（借金）。<span class="tata">awalan ber-</span><br>
+            <span class="ref"><em>utang</em> は <em>hutang</em> とも書く。どちらも通じる。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">sebenarnya</div>
+          <div class="arti">「一体・そもそも」<br>
+            あきれたり問い詰めたりする「〜の？」のニュアンスを出すために入れた。</div>
+        </div>
+        <div class="baris">
+          <div class="kata">kamu sedang apa</div>
+          <div class="arti">「何をしているの」<br>
+            <em>sedang</em> = 〜している最中（進行）<span class="tata">penanda progresif</span> ／ <em>apa</em> = 何<br>
+            <span class="ref">「何をしているの？」は <em>Sedang apa?</em> だけでも言える。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATATAN 3 -->
+    <div class="catatan">
+      <div class="asal">
+        <div class="nomor">3</div>
+        <p>「あんたなんか人間じゃない」<small>Teks asli / 日本語のセリフ</small></p>
+      </div>
+      <div class="indo">Kamu bahkan bukan manusia.</div>
+      <button class="buka" onclick="ganti(this)" aria-expanded="true"><span>Analisis kata dan tata bahasa</span><span class="panah">▲</span></button>
+      <div class="rinci terbuka">
+        <h2>Analisis kata</h2>
+        <div class="baris">
+          <div class="kata">Kamu</div>
+          <div class="arti">「あんた」<br>
+            <span class="ref">「あんた」の乱暴さは <em>kamu</em> だと弱まる。きつくしたいなら <em>kau</em> に変える手もある。</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">bahkan</div>
+          <div class="arti">「〜さえ・〜ですら」<br>
+            強調の副詞。「なんか」の見下したニュアンスをここで出している。</div>
+        </div>
+        <div class="baris">
+          <div class="kata">bukan</div>
+          <div class="arti">「〜ではない」<span class="tata">negasi nomina</span><br>
+            名詞を否定するときは <em>bukan</em>。動詞・形容詞は <em>tidak</em>。<br>
+            <span class="ref">例：<em>bukan manusia</em>（人間ではない）／ <em>tidak tahu</em>（知らない）</span></div>
+        </div>
+        <div class="baris">
+          <div class="kata">manusia</div>
+          <div class="arti">「人間」<br>
+            「です・である」にあたる動詞（be動詞）が要らないので、<em>bukan</em> の直後に名詞を置くだけ。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ノートを増やすときはここにコピペ -->
+
+  </div>
+
+  <aside class="sidebar-col samping">
+    <div class="sidebar-block">
+      <h3>📂 メニュー</h3>
+      <a class="sidebar-link" href="grammar.html">文法ノート</a>
+      <a class="sidebar-link" href="novel.html">小説翻訳</a>
+      <a class="sidebar-link" href="studyblog.html">勉強のひとことブログ</a>
+      <a class="sidebar-link" href="dictionary.html">辞書</a>
+    </div>
+  </aside>
+
+</div>
+
+<footer class="batik">
+  <p>&copy; 2026 Azalea Komik. Semua gambar dan cerita dilindungi hak cipta.</p>
+</footer>
+
+<script>
+function ganti(tombol){
+  var isi = tombol.nextElementSibling;
+  var buka = isi.classList.toggle('terbuka');
+  tombol.setAttribute('aria-expanded', buka);
+  tombol.querySelector('.panah').textContent = buka ? '▲' : '▼';
+}
+</script>
+</body>
+</html>
